@@ -1,0 +1,61 @@
+@font-face{font-family:"Space Grotesk";font-weight:400;font-display:swap;src:url(fonts/space-grotesk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+
+:root{
+  --bg:#0B0E13; --rule:#1F2633; --text:#E7EAEE; --text-2:#C9CFD8; --muted:#A3ACB8;
+  --accent:#5EEAD4; --accent-hover:#99F6E4;
+  --sans:"Space Grotesk",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent-hover);text-decoration:underline}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.page{position:relative;overflow:hidden;min-height:100vh;padding:88px 24px 56px}
+.tracks{position:absolute;left:-224px;top:-224px;pointer-events:none;z-index:0;-webkit-mask-image:radial-gradient(circle at 300px 300px,#000 0,#000 140px,transparent 520px);mask-image:radial-gradient(circle at 300px 300px,#000 0,#000 140px,transparent 520px)}
+.wrap{position:relative;max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start}
+
+.id{position:relative;flex:1 1 280px;max-width:340px;display:flex;flex-direction:column;gap:22px}
+.id>*:not(.tracks){position:relative;z-index:1}
+main{position:relative;z-index:1}
+.photo{width:152px;height:152px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+h1{margin:0;font-size:44px;line-height:1.02;font-weight:700;letter-spacing:-.03em}
+.role{margin:8px 0 0;font-size:17px;line-height:1.4;color:var(--text-2)}
+.place{margin:8px 0 0;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.links{display:flex;flex-direction:column;gap:2px;font-size:16px;font-weight:500}
+.links a{display:flex;align-items:center;gap:12px;min-height:44px}
+.links svg{flex:none}
+
+main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:56px}
+.kicker,.label{margin:0;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.intro{display:flex;flex-direction:column;gap:18px}
+.lead{margin:0;font-size:30px;line-height:1.3;font-weight:500;letter-spacing:-.015em}
+.intro p:last-child{margin:0;font-size:17px;line-height:1.65;color:var(--text-2)}
+
+.focus{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
+.focus div{display:flex;flex-direction:column;gap:8px}
+.num{font-family:var(--mono);font-size:13px;color:var(--accent)}
+.focus h2{margin:0;font-size:19px;font-weight:500}
+.focus p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
+
+.block{display:flex;flex-direction:column;gap:18px;border-top:1px solid var(--rule);padding-top:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 32px;margin:0;padding:0;list-style:none;font-size:16px;line-height:1.45}
+.grid strong{font-weight:500}
+.yr{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.sub{display:block;color:var(--muted)}
+.pubs{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.45}
+.pubs span{color:var(--muted)}
+footer{font-family:var(--mono);font-size:13px;color:var(--muted)}
+
+@media (max-width:640px){
+  .page{padding:56px 20px 40px}
+  .wrap{gap:44px}
+  h1{font-size:38px}
+  .lead{font-size:24px}
+}
+@media (prefers-reduced-motion:no-preference){a{transition:color .15s}}

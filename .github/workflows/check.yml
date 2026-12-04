@@ -1,0 +1,21 @@
+# Static site: no build step. GitHub Pages serves the main branch as is.
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Fails if index.html or style.css reference a missing local file (HTML comments ignored).
+      - name: Check local references
+        run: |
+          missing=0
+          for f in $(sed '/<!--/,/-->/d' index.html | grep -oE '(href|src|srcset)="[^"#:]+"' | sed -E 's/^[a-z]+="//; s/"$//') \
+                   $(grep -oE 'url\([^):]+\)' style.css | sed -E 's/^url\(//; s/\)$//'); do
+            if [ ! -e "$f" ]; then echo "Missing: $f"; missing=1; fi
+          done
+          exit $missing
