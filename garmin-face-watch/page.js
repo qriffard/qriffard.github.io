@@ -7,7 +7,7 @@ const $ = id => document.getElementById(id);
 const FACES = [
   ["cygnus", "Cygnus", "The dark matter wind across the local sky"], ["real-sky", "Real Sky", "A window south, with the real sun and moon"],
   ["phantom", "Phantom", "Two gratings, light where their slots line up"], ["fold", "The Fold", "The minutes cover the dial and invert it"],
-  ["one-hand", "One Hand", "One hand, one turn in 24 hours"], ["origin", "Origin", "Solar ring and two hands, where it all started"],
+  ["one-hand", "Lento", "One hand, one turn in 24 hours"], ["origin", "Origin", "Solar ring and two hands, where it all started"],
   ["pure", "Pure", "Thin solar ring, twelve ticks, two hands"], ["curve", "Curve", "The height of the sun through the day"],
   ["type", "Type", "Hours over minutes, very large"], ["orbits", "Orbits", "Three dots instead of hands"],
   ["arch", "Arch", "The sun crosses an arch"], ["sector", "Sector", "A sector dial from the 1930s"],
