@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garmin watch faces · Quentin Riffard</title>
+<meta name="description" content="Twenty watch faces for round AMOLED Garmin watches, running live in the page. Change the time, date, place, colors and data fields.">
+<meta name="author" content="Quentin Riffard">
+<link rel="canonical" href="https://quentinriffard.com/garmin-face-watch/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Garmin watch faces · Quentin Riffard">
+<meta property="og:description" content="Twenty watch faces for round AMOLED Garmin watches, running live in the page.">
+<meta property="og:url" content="https://quentinriffard.com/garmin-face-watch/">
+<meta property="og:image" content="https://quentinriffard.com/img/watch-cygnus.webp">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="watch.css">
+</head>
+<body>
+<div class="page">
+<main class="watch">
+<header class="intro">
+<p class="kicker"><a href="../">← Quentin Riffard</a></p>
+<h1>Garmin watch faces</h1>
+<p class="lead">Twenty faces for round AMOLED Garmin watches. They run live here: move the time and the date, change the place, the colors and the data.</p>
+<noscript><p>The watch faces need JavaScript.</p></noscript>
+</header>
+
+<section class="stage" id="stage" aria-label="Watch face">
+<div class="show">
+<canvas id="dial" role="img"></canvas>
+<div class="slider">
+<label for="time">Time</label><output id="time-text" for="time"></output>
+<input type="range" id="time" min="0" max="1439">
+</div>
+<div class="slider">
+<label for="date">Date</label><output id="date-text" for="date"></output>
+<input type="range" id="date" min="1" max="365">
+</div>
+<div class="row"><button type="button" id="play">Play the day</button><button type="button" id="now">Now</button></div>
+</div>
+
+<form class="options" id="options">
+<div class="title">
+<div><h2 id="name"></h2><p id="text"></p></div>
+<div class="row"><button type="button" id="prev" aria-label="Previous face">←</button><button type="button" id="next" aria-label="Next face">→</button></div>
+</div>
+<fieldset><legend>Screen</legend><div class="chips" id="screen"></div></fieldset>
+<fieldset><legend>Colors</legend><div class="chips" id="style"></div></fieldset>
+<fieldset id="accent-box"><legend>Accent</legend><div class="chips dots" id="accent"></div></fieldset>
+<div class="selects">
+<label id="spoken-box">Language of the words<select id="spoken"></select></label>
+<label id="left-box">Left data<select id="left"></select></label>
+<label>Right data<select id="right"></select></label>
+<label>Date format<select id="format"></select></label>
+<label>Place<select id="place"></select></label>
+<label>Weather<select id="sky"></select></label>
+<label>Clock<select id="clock"></select></label>
+<label>Units<select id="units"></select></label>
+<label>Watch language<select id="language"></select></label>
+</div>
+<p class="hint">Tap a data field on the dial to change it.</p>
+</form>
+</section>
+
+<section class="block" aria-labelledby="all">
+<h2 class="label" id="all">All twenty, with the same settings</h2>
+<div class="faces" id="faces"></div>
+</section>
+
+<footer>
+<p>This page runs the code of the watch faces, translated from Monkey C to JavaScript. The sun, the moon and the dark matter wind are computed for the chosen place and time. Weather, health and training values are samples. Fonts differ from the watch's.</p>
+<p>Garmin is a trademark of Garmin Ltd. These faces are a personal project, not affiliated with Garmin.</p>
+<p>© 2026 Quentin Riffard</p>
+</footer>
+</main>
+</div>
+<script src="faces.js"></script>
+<script src="page.js"></script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9f27bd7a76ed4906aa6a44abad1fb6e4"}'></script>
+</body>
+</html>

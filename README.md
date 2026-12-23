@@ -1,12 +1,13 @@
 # quentinriffard.com
 
-Personal site of Quentin Riffard: one static page, no build step, served by GitHub Pages at https://quentinriffard.com.
+Personal site of Quentin Riffard: static pages, no build step, served by GitHub Pages at https://quentinriffard.com.
 
 ## Layout
 
 - `index.html`, `style.css`, `favicon.svg`: the page
 - `fonts/`: Space Grotesk and JetBrains Mono, self-hosted (SIL Open Font License, see the `OFL-*.txt` files)
 - `img/`: portrait (`quentin.webp`/`.jpg`) and link-preview image (`og.jpg`)
+- `garmin-face-watch/`: the live watch faces. `faces.js` is generated from the watch code by `tools/web.py` in the private `garmin` repository; do not edit it
 - `CNAME`: custom domain for GitHub Pages
 - `.nojekyll`: serve files as is, without Jekyll
 - `.github/workflows/check.yml`: fails if the page references a missing local file
@@ -27,4 +28,4 @@ The custom domain comes from `CNAME`. The absolute URLs in the `<head>` of `inde
 
 ## License
 
-Code under the MIT license (see `LICENSE`). Fonts under the SIL Open Font License.
+Code under the MIT license (see `LICENSE`), except `garmin-face-watch/` and `img/watch-*.webp`: the watch faces are © 2026 Quentin Riffard, all rights reserved. Fonts under the SIL Open Font License.
