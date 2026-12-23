@@ -9,6 +9,7 @@ Personal site of Quentin Riffard: static pages, no build step, served by GitHub 
 - `img/`: portrait (`quentin.webp`/`.jpg`) and link-preview image (`og.jpg`)
 - `garmin-face-watch/`: the live watch faces. `faces.js` is generated from the watch code by `tools/web.py` in the private `garmin` repository; do not edit it
 - `CNAME`: custom domain for GitHub Pages
+- `robots.txt`, `sitemap.xml`: for search engines; add new pages to the sitemap by hand
 - `.nojekyll`: serve files as is, without Jekyll
 - `.github/workflows/check.yml`: fails if the page references a missing local file
 
